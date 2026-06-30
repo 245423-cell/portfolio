@@ -1,0 +1,24 @@
+@if (servicesData) {
+
+<section class="services-section fade-in-up">
+
+    <h2 class="section-title">What I Offer</h2>
+
+    <div class="services-grid">
+
+        @for (service of servicesData; track service._id) {
+            <div class="glass-card service-card">
+                <div class="service-icon-box">
+                    <i [class]="service.icon || 'fa-solid fa-laptop-code'"></i>
+                </div>
+                <h3>{{ service.title }}</h3>
+                <p>{{ service.description }}</p>
+                <div class="card-accent-line"></div>
+            </div>
+        }
+
+    </div>
+
+</section>
+
+}

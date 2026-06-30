@@ -1,0 +1,33 @@
+@if (skillsData) {
+
+<section class="skills-section fade-in-up">
+
+    <h2 class="section-title">My Technical Skills</h2>
+
+    <div class="skills-grid">
+
+        @for (skill of skillsData; track skill._id) {
+            <div class="glass-card skill-card">
+                <div class="skill-header">
+                    <div class="skill-icon-box">
+                        <i [class]="skill.icon || 'fa-solid fa-code'"></i>
+                    </div>
+                    <h4>{{ skill.skillName }}</h4>
+                </div>
+                
+                <div class="skill-body">
+                    <div class="progress-container">
+                        <div class="progress-track">
+                            <div class="progress-fill" [style.width.%]="skill.percentage || 0"></div>
+                        </div>
+                        <span class="percentage-label">{{ skill.percentage || 0 }}%</span>
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+
+</section>
+
+}

@@ -1,0 +1,60 @@
+<h2>About</h2>
+
+<form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+
+    <label>Title</label><br>
+    <input type="text" formControlName="title">
+
+    <br><br>
+
+    <label>Description</label><br>
+    <textarea formControlName="description"></textarea>
+
+    <br><br>
+
+    <label>Experience</label><br>
+    <textarea formControlName="experience"></textarea>
+
+    <br><br>
+
+    <button type="submit">
+
+        @if(aboutId == ''){
+
+            Add
+
+        }@else{
+
+            Update
+
+        }
+
+    </button>
+
+</form>
+
+<hr>
+
+@for(about of aboutsData; track about._id){
+
+<div>
+
+    <h3>{{about.title}}</h3>
+
+    <p>{{about.description}}</p>
+
+    <p>{{about.experience}}</p>
+
+    <button (click)="editAbout(about)">
+        Edit
+    </button>
+
+    <button (click)="deleteAbout(about._id!)">
+        Delete
+    </button>
+
+</div>
+
+<hr>
+
+}

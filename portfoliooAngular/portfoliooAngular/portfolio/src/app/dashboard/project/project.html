@@ -1,0 +1,81 @@
+<h2>Projects</h2>
+
+<form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+
+    <label>Project Name</label><br>
+    <input type="text" formControlName="projectName">
+
+    <br><br>
+
+    <label>Description</label><br>
+    <textarea formControlName="description"></textarea>
+
+    <br><br>
+
+    <label>Image URL</label><br>
+    <input type="text" formControlName="image">
+
+    <br><br>
+
+    <label>Github</label><br>
+    <input type="text" formControlName="github">
+
+    <br><br>
+
+    <label>Live Demo</label><br>
+    <input type="text" formControlName="liveDemo">
+
+    <br><br>
+
+    <label>Technologies</label><br>
+    <input type="text" formControlName="technologies">
+
+    <br><br>
+
+    <button type="submit">
+
+        @if(projectId == ''){
+
+            Add
+
+        }@else{
+
+            Update
+
+        }
+
+    </button>
+
+</form>
+
+<hr>
+
+@for(project of projectsData; track project._id){
+
+<div>
+
+    <h3>{{project.projectName}}</h3>
+
+    <p>{{project.description}}</p>
+
+    <img [src]="project.image" width="150">
+
+    <p>{{project.github}}</p>
+
+    <p>{{project.liveDemo}}</p>
+
+    <p>{{project.technologies}}</p>
+
+    <button (click)="editProject(project)">
+        Edit
+    </button>
+
+    <button (click)="deleteProject(project._id!)">
+        Delete
+    </button>
+
+</div>
+
+<hr>
+
+}

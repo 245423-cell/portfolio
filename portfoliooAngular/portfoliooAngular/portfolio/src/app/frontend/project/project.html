@@ -1,0 +1,54 @@
+@if (projectsData) {
+
+<section class="projects-section fade-in-up">
+
+    <h2 class="section-title">My Projects</h2>
+
+    <div class="projects-grid">
+
+        @for (project of projectsData; track project._id) {
+            <div class="glass-card project-card">
+                
+                <div class="project-banner">
+                    @if (project.image) {
+                        <img [src]="project.image.startsWith('http') ? project.image : 'http://localhost:3000/' + project.image" alt="Project Image">
+                    } @else {
+                        <div class="project-banner-placeholder">
+                            <i class="fa-solid fa-code-merge"></i>
+                        </div>
+                    }
+                    <div class="project-overlay"></div>
+                </div>
+
+                <div class="project-info">
+                    <h3>{{ project.projectName }}</h3>
+                    <p class="project-desc">{{ project.description }}</p>
+                    
+                    <div class="project-tech">
+                        @for (tech of project.technologies; track tech) {
+                            <span class="tech-tag">{{ tech }}</span>
+                        }
+                    </div>
+                    
+                    <div class="project-links">
+                        @if (project.github) {
+                            <a [href]="project.github" target="_blank" class="project-link-btn">
+                                <i class="fa-brands fa-github"></i> Source
+                            </a>
+                        }
+                        @if (project.liveDemo) {
+                            <a [href]="project.liveDemo" target="_blank" class="project-link-btn demo-btn">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                            </a>
+                        }
+                    </div>
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</section>
+
+}

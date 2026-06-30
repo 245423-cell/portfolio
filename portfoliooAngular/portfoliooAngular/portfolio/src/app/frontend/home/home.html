@@ -1,0 +1,42 @@
+@if (homeData) {
+
+<section class="hero fade-in-up">
+
+    <div class="hero-content">
+
+        <span class="hello">{{ homeData.welcomeTitle }}</span>
+
+        <h1 class="text-gradient">{{ homeData.name }}</h1>
+
+        <h2>Backend Developer</h2>
+
+        <p>{{ homeData.description }}</p>
+
+        <div class="hero-btns">
+
+            <a routerLink="/project" class="btn-modern-primary">
+                <i class="fa-solid fa-briefcase"></i> View Projects
+            </a>
+
+            <a routerLink="/contact" class="btn-modern-secondary">
+                <i class="fa-solid fa-envelope"></i> Contact Me
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <div class="avatar-container">
+            <div class="glowing-circle"></div>
+            <div class="avatar-box">
+                <i class="fa-solid fa-terminal"></i>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+}

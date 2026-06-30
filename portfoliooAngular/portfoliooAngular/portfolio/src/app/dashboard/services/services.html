@@ -1,0 +1,60 @@
+<h2>Services</h2>
+
+<form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+
+    <label>Title</label><br>
+    <input type="text" formControlName="title">
+
+    <br><br>
+
+    <label>Description</label><br>
+    <textarea formControlName="description"></textarea>
+
+    <br><br>
+
+    <label>Icon</label><br>
+    <input type="text" formControlName="icon">
+
+    <br><br>
+
+    <button type="submit">
+
+        @if(serviceId == ''){
+
+            Add
+
+        }@else{
+
+            Update
+
+        }
+
+    </button>
+
+</form>
+
+<hr>
+
+@for(service of servicesData; track service._id){
+
+<div>
+
+    <h3>{{service.title}}</h3>
+
+    <p>{{service.description}}</p>
+
+    <p>{{service.icon}}</p>
+
+    <button (click)="editService(service)">
+        Edit
+    </button>
+
+    <button (click)="deleteService(service._id!)">
+        Delete
+    </button>
+
+</div>
+
+<hr>
+
+}

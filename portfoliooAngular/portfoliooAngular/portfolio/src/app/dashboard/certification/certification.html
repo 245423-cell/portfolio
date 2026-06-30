@@ -1,0 +1,76 @@
+<h2>Certification</h2>
+
+<form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+
+    <label>Title</label><br>
+    <input type="text" formControlName="title">
+
+    <br><br>
+
+    <label>Organization</label><br>
+    <input type="text" formControlName="organization">
+
+    <br><br>
+
+    <label>Issue Date</label><br>
+    <input type="date" formControlName="issueDate">
+
+    <br><br>
+
+    <label>Certification Link</label><br>
+    <input type="text" formControlName="certificationLink">
+
+    <br><br>
+
+    <label>Image URL</label><br>
+    <input type="text" formControlName="image">
+
+    <br><br>
+
+    <button type="submit">
+
+        @if(certificationId == ''){
+
+            Add
+
+        }@else{
+
+            Update
+
+        }
+
+    </button>
+
+</form>
+
+<hr>
+
+@for(certification of certificationsData; track certification._id){
+
+<div>
+
+    <h3>{{certification.title}}</h3>
+
+    <p>{{certification.organization}}</p>
+
+    <p>{{certification.issueDate}}</p>
+
+    <p>{{certification.certificationLink}}</p>
+
+    <img [src]="certification.image" width="150">
+
+    <br><br>
+
+    <button (click)="editCertification(certification)">
+        Edit
+    </button>
+
+    <button (click)="deleteCertification(certification._id!)">
+        Delete
+    </button>
+
+</div>
+
+<hr>
+
+}

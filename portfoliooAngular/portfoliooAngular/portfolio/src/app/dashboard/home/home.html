@@ -1,0 +1,74 @@
+<form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+
+  <h2>Update Home</h2>
+
+  <div>
+    <label>Welcome Title</label>
+    <input
+      type="text"
+      formControlName="welcomeTitle"
+      placeholder="Welcome Title">
+  </div>
+
+  <br>
+
+  <div>
+    <label>Name</label>
+    <input
+      type="text"
+      formControlName="name"
+      placeholder="Your Name">
+  </div>
+
+  <br>
+  
+  <div>
+    <label>Description</label>
+    <textarea
+      rows="5"
+      formControlName="description"
+      placeholder="Description"></textarea>
+  </div>
+
+  <br>
+
+  <button type="submit">
+    Update Home
+  </button>
+
+</form>
+
+<hr>
+
+<table border="1" width="100%">
+
+  <tr>
+    <th>Welcome Title</th>
+    <th>Name</th>
+    <th>Description</th>
+    <th>Action</th>
+  </tr>
+
+  @for(home of homeData; track home._id){
+
+  <tr>
+
+    <td>{{home.welcomeTitle}}</td>
+
+    <td>{{home.name}}</td>
+
+    <td>{{home.description}}</td>
+
+    <td>
+
+      <button (click)="editHome(home)">
+        Edit
+      </button>
+
+    </td>
+
+  </tr>
+
+  }
+
+</table>

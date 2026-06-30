@@ -1,0 +1,37 @@
+@if (certificationsData) {
+
+<section class="certifications-section fade-in-up">
+
+    <h2 class="section-title">Certifications</h2>
+
+    <div class="certifications-grid">
+
+        @for (certification of certificationsData; track certification._id) {
+            <div class="glass-card cert-card">
+                
+                <div class="cert-icon-box">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                
+                <div class="cert-info">
+                    <h3>{{ certification.title }}</h3>
+                    <span class="cert-org">{{ certification.organization }}</span>
+                    <span class="cert-date"><i class="fa-regular fa-calendar-days"></i> {{ certification.issueDate | date:'mediumDate' }}</span>
+                </div>
+                
+                <div class="cert-actions">
+                    @if (certification.certificationLink) {
+                        <a [href]="certification.certificationLink" target="_blank" class="cert-link-btn">
+                            <i class="fa-solid fa-certificate"></i> View Credential
+                        </a>
+                    }
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</section>
+
+}

@@ -1,0 +1,37 @@
+@if (contactsData) {
+
+<section class="contact-section fade-in-up">
+
+    <h2 class="section-title">Messages Inbox</h2>
+
+    <div class="messages-list">
+
+        @for (contact of contactsData; track contact._id) {
+            <div class="glass-card message-card">
+                <div class="message-header">
+                    <div class="sender-avatar">
+                        <i class="fa-solid fa-circle-user"></i>
+                    </div>
+                    <div class="sender-meta">
+                        <h3>{{ contact.name }}</h3>
+                        <a [href]="'mailto:' + contact.email" class="sender-email">
+                            <i class="fa-regular fa-envelope"></i> {{ contact.email }}
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="message-body">
+                    <h4 class="message-subject">Subject: {{ contact.subject }}</h4>
+                    <p class="message-text">
+                        <i class="fa-solid fa-quote-left quote-icon"></i>
+                        {{ contact.message }}
+                    </p>
+                </div>
+            </div>
+        }
+
+    </div>
+
+</section>
+
+}

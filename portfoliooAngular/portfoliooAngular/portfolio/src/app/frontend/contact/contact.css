@@ -1,0 +1,84 @@
+.messages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 800px;
+    margin: 40px auto 0 auto;
+}
+
+.message-card {
+    padding: 30px;
+    border-radius: var(--radius-md);
+}
+
+.message-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sender-avatar {
+    font-size: 40px;
+    color: var(--accent);
+    filter: drop-shadow(0 0 5px var(--accent-glow));
+}
+
+.sender-meta h3 {
+    font-family: var(--font-secondary);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.sender-email {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.3s ease;
+}
+
+.sender-email:hover {
+    color: var(--accent);
+}
+
+.message-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message-subject {
+    font-family: var(--font-secondary);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.message-text {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.7;
+    position: relative;
+    padding-left: 28px;
+}
+
+.quote-icon {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    font-size: 16px;
+    color: var(--primary);
+    opacity: 0.5;
+}
+
+.message-card:hover {
+    border-color: var(--card-border-hover);
+    box-shadow: 0 10px 30px rgba(168, 85, 247, 0.1);
+}

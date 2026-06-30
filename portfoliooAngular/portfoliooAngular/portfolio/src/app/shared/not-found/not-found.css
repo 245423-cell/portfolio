@@ -1,0 +1,61 @@
+.not-found{
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    height:80vh;
+
+    text-align:center;
+
+}
+
+.not-found h1{
+
+    font-size:100px;
+
+    color:#6a1b9a;
+
+}
+
+.not-found h2{
+
+    margin:15px 0;
+
+    color:#444;
+
+}
+
+.not-found p{
+
+    color:#777;
+
+    margin-bottom:25px;
+
+}
+
+.not-found a{
+
+    background:#6a1b9a;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:12px 25px;
+
+    border-radius:8px;
+
+    transition:.3s;
+
+}
+
+.not-found a:hover{
+
+    background:#8e24aa;
+
+}

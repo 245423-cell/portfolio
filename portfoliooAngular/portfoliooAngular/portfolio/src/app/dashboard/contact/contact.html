@@ -1,0 +1,29 @@
+<h2>Contact</h2>
+
+<form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+
+    <label>Name</label><br>
+    <input type="text" formControlName="name">
+
+    <br><br>
+
+    <label>Email</label><br>
+    <input type="email" formControlName="email">
+
+    <br><br>
+
+    <label>Subject</label><br>
+    <input type="text" formControlName="subject">
+
+    <br><br>
+
+    <label>Message</label><br>
+    <textarea formControlName="message"></textarea>
+
+    <br><br>
+
+    <button type="submit">
+        Update
+    </button>
+
+</form>

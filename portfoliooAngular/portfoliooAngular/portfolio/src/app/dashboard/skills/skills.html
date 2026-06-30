@@ -1,0 +1,53 @@
+<h2>Skills</h2>
+
+<form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+
+    <label>Skill Name</label><br>
+    <input type="text" formControlName="skillName">
+
+    <br><br>
+
+    <label>Icon</label><br>
+    <input type="text" formControlName="icon">
+
+    <br><br>
+
+    <button type="submit">
+
+        @if(skillId == ''){
+
+            Add
+
+        }@else{
+
+            Update
+
+        }
+
+    </button>
+
+</form>
+
+<hr>
+
+@for(skill of skillsData; track skill._id){
+
+<div>
+
+    <h3>{{skill.skillName}}</h3>
+
+    <p>{{skill.icon}}</p>
+
+    <button (click)="editSkill(skill)">
+        Edit
+    </button>
+
+    <button (click)="deleteSkill(skill._id!)">
+        Delete
+    </button>
+
+</div>
+
+<hr>
+
+}
